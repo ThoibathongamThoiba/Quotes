@@ -1,0 +1,34 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Quote </title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <main class="container" id="app">
+    <h1 class="logo">Quote Generator </h1>
+
+    <section class="quote-card" aria-live="polite">
+      <blockquote id="quote" class="quote">Loading quotes…</blockquote>
+      <p id="author" class="author"></p>
+    </section>
+
+    <div class="controls">
+      <button id="new-quote" class="btn" aria-label="New quote">New Quote</button>
+      <button id="copy-quote" class="btn" aria-label="Copy quote">Copy</button>
+      <a id="tweet-quote" class="btn" role="button" aria-label="Tweet quote" target="_blank" rel="noopener">Tweet</a>
+      <label class="toggle">
+        <input id="use-api" type="checkbox" aria-label="Toggle use API for quotes">
+        <span>Use remote quotes</span>
+      </label>
+    </div>
+
+    <footer class="footer">
+      &copy;2025 Quotes   </footer>
+  </main>
+
+  <script src="index.js"></script>
+</body>
+</html>

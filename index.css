@@ -1,0 +1,197 @@
+ :root{
+  --bg:#0f1724;
+  --card:#0b1220;
+  --accent:#ff80bf;
+  --accent2:#06b6d4;
+  --muted:#9aa4b2;
+  --radius:14px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:"Comic Neue","Segoe UI Emoji",sans-serif;
+  background: linear-gradient(270deg, #ff80bf, #06b6d4, #9b5de5, #f15bb5);
+  background-size: 800% 800%;
+  animation: gradientMove 20s ease infinite;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  overflow:hidden; /* important for floating emoji layer */
+}
+
+.container{
+  position:relative;
+  width:100%;
+  max-width:720px;
+  background:rgba(0,0,0,0.35);
+  border-radius:var(--radius);
+  padding:28px;
+  box-shadow:0 10px 30px rgba(2,6,23,0.6);
+  text-align:center;
+  z-index:2; /* sits above floating emojis */
+}
+
+.logo{
+  margin:0 0 14px 0;
+  font-size:24px;
+  letter-spacing:0.5px;
+  color:var(--accent2);
+  animation:bounce 2s infinite;
+}
+
+.quote-card{
+  background:var(--card);
+  border-radius:12px;
+  padding:28px;
+  margin-bottom:18px;
+  min-height:140px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  animation: float 4s ease-in-out infinite;
+}
+
+.quote{
+  margin:0;
+  font-size:1.3rem;
+  line-height:1.45;
+  font-weight:600;
+  color:#fff;
+  max-width:640px;
+  transition:opacity .25s ease;
+  position:relative;
+}
+.quote::before{
+  content:"💡✨ ";
+  font-size:1.5rem;
+}
+
+.author{
+  margin:14px 0 0 0;
+  color:var(--muted);
+  font-size:1rem;
+  position:relative;
+}
+.author::before{
+  content:"👤 ";
+}
+
+/* Controls */
+.controls{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.btn{
+  background:linear-gradient(180deg,var(--accent), var(--accent2));
+  color:#04111a;
+  border:none;
+  padding:10px 16px;
+  border-radius:20px;
+  font-weight:600;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  box-shadow:0 6px 20px rgba(6,182,212,0.3);
+  transition: transform 0.3s ease;
+}
+.btn:hover{
+  transform: scale(1.1) rotate(-3deg);
+}
+.btn:active{
+  transform: scale(0.95);
+}
+
+.toggle{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  color:var(--muted);
+  font-size:.9rem;
+  margin-left:8px;
+}
+.toggle input{width:16px;height:16px}
+
+/* Footer */
+.footer{
+  margin-top:18px;
+  text-align:center;
+  color:var(--muted);
+  font-size:.85rem;
+}
+
+/* Floating Emojis Layer */
+body::before,
+body::after {
+  content:"💖 ⭐ 🎵 ✨ 💫";
+  position:absolute;
+  top:-10%;
+  left:0;
+  width:100%;
+  font-size:2rem;
+  text-align:center;
+  white-space:nowrap;
+  animation: floatEmojis 12s linear infinite;
+  opacity:0.5;
+}
+body::after{
+  content:"🎶 💕 🌟 🌈 🎉";
+  font-size:2.5rem;
+  animation: floatEmojis 18s linear infinite reverse;
+  opacity:0.4;
+}
+
+/* Animations */
+@keyframes gradientMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+@keyframes bounce{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-6px)}
+}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+@keyframes floatEmojis{
+  0%{transform:translateY(0) translateX(0)}
+  100%{transform:translateY(120vh) translateX(30px)}
+}
+
+/* Small screens */
+@media (max-width:520px){
+  .quote{font-size:1.05rem}
+  .container{padding:18px}
+  .quote-card{padding:18px}
+}
+/* Floating emoji (JS-generated) */
+.emoji {
+  position: fixed;
+  top: -50px;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+  animation: fall linear forwards;
+  opacity: 0.8;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
